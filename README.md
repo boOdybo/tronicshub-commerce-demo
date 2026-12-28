@@ -11,6 +11,8 @@ This is a standalone public portfolio demonstration inspired by the actual Troni
 
 ## Experience the workflow
 
+[**Open the live interactive demo →**](https://boodybo.github.io/tronicshub-commerce-demo/) — verified catalog filtering, cart, simulated checkout, mock operations dashboard and reset on the deployed GitHub Pages site.
+
 Open [index.html](index.html) in a browser. For an HTTP-based local preview, open a terminal in this repository and run:
 
 ```sh
