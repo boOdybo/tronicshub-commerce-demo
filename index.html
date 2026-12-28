@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; media-src 'none'; worker-src 'none'">
+<meta name="description" content="معاينة عامة تفاعلية لمنصة TronicsHub للتجارة الإلكترونية وإدارة العمليات. جميع البيانات تجريبية، ولا توجد معاملات حقيقية.">
+<title>TronicsHub Commerce | Public Demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="demo-banner" role="note"><span class="demo-dot"></span><strong>PUBLIC DEMO / معاينة عامة</strong><span>بيانات افتراضية بالكامل · لا توجد حسابات أو معاملات حقيقية</span></div>
+<header class="topbar">
+ <div class="wrap top-inner">
+  <button id="brand" class="brand" type="button" data-view="store" aria-label="العودة إلى المتجر">
+   <span class="chip-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="3"/><path d="M12 1v7m8-7v7M12 24v7m8-7v7M1 12h7m-7 8h7m16-8h7m-7 8h7"/><path d="m18 11-5 6h4l-3 5"/></svg></span>
+   <span><b>TRONICSHUB</b><small>ENGINEERING HARDWARE</small></span>
+  </button>
+  <nav class="primary-nav" aria-label="أقسام العرض">
+    <button type="button" class="nav-btn is-active" data-view="store" aria-current="page">المتجر</button>
+    <button type="button" class="nav-btn" data-view="cart">عربة المكونات <span class="count" id="cart-count">0</span></button>
+    <button type="button" class="nav-btn admin-button" data-view="admin">لوحة العمليات</button>
+  </nav>
+  <span class="top-status"><span class="demo-dot"></span> OFFLINE</span>
+ </div>
+</header>
+<main id="main" class="wrap">
+<section id="store-view" class="view" aria-label="المتجر">
+ <div class="hero-grid">
+  <article class="hero">
+   <div class="hero-copy"><span class="eyebrow tech">COMPONENTS / COMMERCE</span><h1>من الفكرة<br>إلى <span>المشروع.</span></h1><p>تجربة متكاملة لاستكشاف المكونات الإلكترونية، مقارنة المواصفات وبناء طلب تجريبي. استكشف تدفق المتجر ولوحة العمليات في مكان واحد.</p><div class="hero-actions"><button type="button" class="btn primary" id="browse">تصفح الكتالوج <span aria-hidden="true">←</span></button><button type="button" class="btn outline" data-view="admin">جرّب لوحة العمليات</button></div></div>
+   <div class="hero-visual"><div class="hero-gridlines"></div><div class="hero-board-slot" id="hero-art"></div><div class="hero-label"><span class="tech">SYSTEM / 01</span><span class="hero-tag">DEMO BUILD</span></div><span class="hero-corner">01 / COMPONENT PREVIEW</span></div>
+  </article>
+  <aside class="hero-aside">
+   <article class="side-card"><div class="side-icon">01</div><div><span class="eyebrow">استكشف المنتجات</span><h2>كتالوج هندسي</h2><p>تصنيف وبحث وفرز ومواصفات.</p></div></article>
+   <article class="side-card"><div class="side-icon secondary">02</div><div><span class="eyebrow">أدر تدفق الطلب</span><h2>متجر وعمليات</h2><p>عربة تجريبية ولوحة إدارة معزولة.</p></div></article>
+  </aside>
+ </div>
+ <div class="section-head"><div><span class="section-kicker">01 / CATEGORIES</span><h2>تصفح حسب الفئة</h2></div><p>نماذج تعليمية لا تمثل مخزون المتجر</p></div>
+ <div id="category-cards" class="category-cards"></div>
+ <section id="catalog" aria-labelledby="catalog-title">
+  <div class="section-head"><div><span class="section-kicker">02 / PRODUCT CATALOG</span><h2 id="catalog-title" tabindex="-1">كتالوج المكونات</h2></div><span class="mono results" id="result-count" role="status"></span></div>
+  <div class="catalog-grid">
+   <aside class="filter-panel card" aria-label="تصفية المنتجات">
+    <div class="filter-title"><h3>تصفية</h3><button type="button" class="text-link" id="clear-filters">إعادة ضبط</button></div>
+    <label class="field-label" for="filter-search">بحث بالاسم أو الرمز</label><input type="search" id="filter-search" placeholder="مثال: ESP32" autocomplete="off">
+    <label class="field-label" for="category-filter">الفئة</label><select id="category-filter"><option value="all">جميع الفئات</option></select>
+    <label class="field-label" for="sort">الترتيب</label><select id="sort"><option value="featured">مقترحة</option><option value="price-asc">السعر: الأقل أولاً</option><option value="price-desc">السعر: الأعلى أولاً</option><option value="name">الاسم</option></select>
+    <label class="check-row"><input type="checkbox" id="in-stock">متوفرة في المحاكاة فقط</label>
+    <div class="filter-note"><span>i</span> بيانات وأسعار توضيحية وليست عروض بيع.</div>
+   </aside>
+   <div><div id="product-grid" class="product-grid"></div><div class="empty card" id="no-results" hidden><h3>لا توجد نتائج</h3><p>جرّب عبارة أخرى أو أعد ضبط التصفية.</p><button type="button" class="btn primary" id="reset-empty">إعادة الضبط</button></div></div>
+  </div>
+ </section>
+</section>
+<section id="cart-view" class="view" hidden aria-label="عربة المكونات">
+ <div class="flow-header"><div><span class="eyebrow tech">03 / REQUISITION CART</span><h1 tabindex="-1">عربة المكونات</h1><p>راجع الكميات وأكمل طلباً تجريبياً بلا بيانات شخصية.</p></div><button class="btn outline" type="button" data-view="store">العودة إلى الكتالوج</button></div>
+ <div id="cart-content"></div>
+</section>
+<section id="checkout-view" class="view" hidden aria-label="محاكاة إتمام الطلب">
+ <div class="flow-header"><div><span class="eyebrow tech">04 / SIMULATED CHECKOUT</span><h1 tabindex="-1">إتمام الطلب تجريبياً</h1><p>لا تُطلب بيانات شخصية أو بيانات دفع — لن يُرسل أي طلب خارج هذه الصفحة.</p></div><button type="button" class="btn outline" data-view="cart">العودة إلى العربة</button></div>
+ <div id="checkout-content"></div>
+</section>
+<section id="admin-view" class="view" hidden aria-label="لوحة العمليات التجريبية">
+ <div class="admin-layout">
+  <aside class="admin-rail"><span class="eyebrow tech">OPERATIONS / DEMO</span><h2>لوحة العمليات</h2><p>معزولة عن أي نظام حقيقي.</p><nav aria-label="أقسام الإدارة"><button class="admin-nav is-active" type="button" data-admin="overview" aria-current="page">نظرة عامة</button><button class="admin-nav" type="button" data-admin="inventory">المخزون التجريبي</button><button class="admin-nav" type="button" data-admin="orders">الطلبات التجريبية</button></nav><button type="button" class="btn outline" data-view="store">العودة إلى المتجر ←</button></aside>
+  <div class="admin-main">
+   <div class="flow-header admin-header"><div><span class="eyebrow tech">05 / MANAGEMENT WORKBENCH</span><h1 tabindex="-1" id="admin-heading">نظرة عامة</h1><p>مؤشرات المخزون والطلبات التجريبية في لمحة.</p></div><button type="button" class="btn outline" id="reset-demo">إعادة المحاكاة</button></div>
+   <div id="admin-content"></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><div><strong>TRONICSHUB / COMMERCE DEMO</strong><p>عرض عام مستقل عن التطبيق الخاص وقواعد بياناته.</p></div><span class="tech">LOCAL STATE · NO BACKEND</span></div></footer>
+<dialog id="product-dialog" aria-labelledby="detail-title"><div id="detail-content"></div><button type="button" class="dialog-close" id="close-detail" aria-label="إغلاق">×</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>يتطلب العرض تفعيل JavaScript محلياً لتجربة التفاعلات. لا يتصل العرض بالإنترنت.</noscript>
+</body></html>
